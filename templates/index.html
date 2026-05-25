@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Marriage Biodata Generator</title>
+    <meta name="description" content="Generate beautiful, regional-specific marriage biodata for Indian weddings. Download as sharp PDF or high-resolution PNG for WhatsApp.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2canvas for Image Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/templates.css">
+</head>
+<body class="theme-dark">
+    <!-- Glassmorphic Header -->
+    <header class="main-header">
+        <div class="header-logo">
+            <div class="logo-icon"><i data-lucide="heart"></i></div>
+            <h1>Aura<span>Biodata</span></h1>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" id="btn-gallery"><i data-lucide="layout-grid"></i> Browse Templates</button>
+            <button class="btn btn-secondary" id="btn-dark-mode"><i data-lucide="sun"></i> Toggle Theme</button>
+            <button class="btn btn-primary" id="btn-download-pdf"><i data-lucide="file-text"></i> PDF</button>
+            <button class="btn btn-accent" id="btn-download-png"><i data-lucide="image"></i> Image (WhatsApp)</button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <main class="app-container">
+        <!-- Left Panel: Editor Form -->
+        <section class="editor-panel">
+            <div class="editor-header">
+                <h2>Configure Biodata</h2>
+                <p>Fill out the sections below. Blank fields will be omitted automatically.</p>
+            </div>
+            
+            <form id="biodata-form" onsubmit="event.preventDefault();">
+                <!-- Section: Theme & Typography -->
+                <fieldset class="form-section expanded" id="sec-style-config">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="palette"></i> Design & Typography</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <div class="form-group row">
+                            <div>
+                                <label for="font-select">Font Family</label>
+                                <select id="font-select" class="form-control">
+                                    <option value="font-playfair">Playfair Display (Elegant Serif)</option>
+                                    <option value="font-cinzel">Cinzel (Royal Roman)</option>
+                                    <option value="font-noto">Noto Serif (Classic Traditional)</option>
+                                    <option value="font-inter">Inter (Clean Modern)</option>
+                                    <option value="font-montserrat">Montserrat (Sleek Sans-Serif)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="color-select">Accent Color</label>
+                                <select id="color-select" class="form-control">
+                                    <option value="theme-marigold">Marigold Gold</option>
+                                    <option value="theme-crimson">Crimson Red</option>
+                                    <option value="theme-navy">Royal Navy</option>
+                                    <option value="theme-emerald">Emerald Green</option>
+                                    <option value="theme-rose">Rose Gold</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Section: Candidate Photo & Custom Background -->
+                <fieldset class="form-section expanded" id="sec-photo-bg">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="image"></i> Photo & Custom Background</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="candidate-photo">Candidate Photo</label>
+                            <div class="photo-upload-container">
+                                <label class="photo-dropzone" for="candidate-photo">
+                                    <i data-lucide="upload-cloud" class="upload-icon"></i>
+                                    <span class="upload-text">Upload Photo (JPG/PNG)</span>
+                                    <span class="upload-subtext">Filters templates that support photos</span>
+                                    <input type="file" id="candidate-photo" accept="image/*" class="file-input">
+                                </label>
+                                <div class="photo-preview-wrapper hidden" id="photo-preview-container">
+                                    <img id="photo-preview-img" src="" alt="Candidate Preview">
+                                    <button type="button" class="btn-remove-photo" id="btn-remove-photo"><i data-lucide="trash-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Background Upload -->
+                        <div class="form-group custom-bg-upload-box">
+                            <label>Upload Custom Template Background</label>
+                            <div class="custom-bg-inputs">
+                                <input type="file" id="custom-bg-file" accept="image/*" class="file-input-inline">
+                                <div class="bg-tag-options">
+                                    <label class="radio-label">
+                                        <input type="radio" name="custom-bg-type" value="without-photo" checked> Text Only
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="custom-bg-type" value="with-photo"> Supports Photo
+                                    </label>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btn-upload-bg"><i data-lucide="plus"></i> Add to Gallery</button>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Section: Personal Details -->
+                <fieldset class="form-section expanded" id="sec-personal">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="user"></i> Personal Details</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="field-fullName">Full Name</label>
+                            <input type="text" id="field-fullName" class="form-control bind-val" placeholder="e.g., Rahul Sharma">
+                        </div>
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-dob">Date of Birth</label>
+                                <input type="date" id="field-dob" class="form-control bind-val">
+                            </div>
+                            <div>
+                                <label for="field-tob">Time of Birth</label>
+                                <input type="time" id="field-tob" class="form-control bind-val">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-pob">Place of Birth</label>
+                                <input type="text" id="field-pob" class="form-control bind-val" placeholder="e.g., Delhi, India">
+                            </div>
+                            <div>
+                                <label for="field-height">Height</label>
+                                <input type="text" id="field-height" class="form-control bind-val" placeholder="e.g., 5'10&quot; or 178 cm">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-complexion">Complexion (Optional)</label>
+                                <input type="text" id="field-complexion" class="form-control bind-val" placeholder="e.g., Fair, Wheatish">
+                            </div>
+                            <div>
+                                <label for="field-bloodGroup">Blood Group (Optional)</label>
+                                <input type="text" id="field-bloodGroup" class="form-control bind-val" placeholder="e.g., B+">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="religion-select">Religion</label>
+                            <select id="religion-select" class="form-control">
+                                <option value="Hindu">Hindu</option>
+                                <option value="Muslim">Muslim</option>
+                                <option value="Sikh">Sikh</option>
+                                <option value="Christian">Christian</option>
+                                <option value="Jain">Jain</option>
+                                <option value="General">Other / General</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Section: Religion & Regional Details (Dynamic) -->
+                <fieldset class="form-section" id="sec-regional">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="milestone"></i> Regional / Religious Details</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <!-- Caste is general but toggleable -->
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-caste">Caste / Sub-Caste</label>
+                                <input type="text" id="field-caste" class="form-control bind-val" placeholder="e.g., Brahmin / Saraswat">
+                            </div>
+                            <div class="align-self-end checkbox-container">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="field-hideCaste" class="bind-checkbox"> Hide Caste on Biodata
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Hindu Fields -->
+                        <div class="religion-fields" id-religion="Hindu">
+                            <div class="form-group row">
+                                <div>
+                                    <label for="field-gotra">Gotra</label>
+                                    <input type="text" id="field-gotra" class="form-control bind-val" placeholder="e.g., Kashyap">
+                                </div>
+                                <div>
+                                    <label for="field-rashi">Rashi</label>
+                                    <input type="text" id="field-rashi" class="form-control bind-val" placeholder="e.g., Mesh (Aries)">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div>
+                                    <label for="field-nakshatra">Nakshatra</label>
+                                    <input type="text" id="field-nakshatra" class="form-control bind-val" placeholder="e.g., Ashwini">
+                                </div>
+                                <div>
+                                    <label for="field-manglik">Manglik Status</label>
+                                    <select id="field-manglik" class="form-control bind-val">
+                                        <option value="">Select Option</option>
+                                        <option value="Non-Manglik">Non-Manglik</option>
+                                        <option value="Manglik">Manglik</option>
+                                        <option value="Anshik Manglik">Anshik Manglik</option>
+                                        <option value="Don't Know">Don't Know</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div>
+                                    <label for="field-gan">Gan</label>
+                                    <input type="text" id="field-gan" class="form-control bind-val" placeholder="e.g., Deva">
+                                </div>
+                                <div>
+                                    <label for="field-nadi">Nadi</label>
+                                    <input type="text" id="field-nadi" class="form-control bind-val" placeholder="e.g., Antya">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Muslim Fields -->
+                        <div class="religion-fields hidden" id-religion="Muslim">
+                            <div class="form-group row">
+                                <div>
+                                    <label for="field-muslimSect">Sect</label>
+                                    <select id="field-muslimSect" class="form-control bind-val">
+                                        <option value="">Select Sect</option>
+                                        <option value="Sunni">Sunni</option>
+                                        <option value="Shia">Shia</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="field-maslak">Maslak / School</label>
+                                    <input type="text" id="field-maslak" class="form-control bind-val" placeholder="e.g., Hanafi, Deobandi">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sikh Fields -->
+                        <div class="religion-fields hidden" id-religion="Sikh">
+                            <div class="form-group row">
+                                <div>
+                                    <label for="field-sikhClan">Clan / Goth</label>
+                                    <input type="text" id="field-sikhClan" class="form-control bind-val" placeholder="e.g., Gill, Grewal">
+                                </div>
+                                <div>
+                                    <label for="field-amritdhari">Amritdhari</label>
+                                    <select id="field-amritdhari" class="form-control bind-val">
+                                        <option value="">Select Option</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Christian Fields -->
+                        <div class="religion-fields hidden" id-religion="Christian">
+                            <div class="form-group row">
+                                <div>
+                                    <label for="field-denomination">Denomination</label>
+                                    <input type="text" id="field-denomination" class="form-control bind-val" placeholder="e.g., Roman Catholic, Syrian Christian">
+                                </div>
+                                <div>
+                                    <label for="field-parish">Parish / Church Name</label>
+                                    <input type="text" id="field-parish" class="form-control bind-val" placeholder="e.g., St. Mary's Church">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jain Fields -->
+                        <div class="religion-fields hidden" id-religion="Jain">
+                            <div class="form-group row">
+                                <div>
+                                    <label for="field-jainGotra">Gotra</label>
+                                    <input type="text" id="field-jainGotra" class="form-control bind-val" placeholder="e.g., Singhal">
+                                </div>
+                                <div>
+                                    <label for="field-jainSect">Sect</label>
+                                    <select id="field-jainSect" class="form-control bind-val">
+                                        <option value="">Select Sect</option>
+                                        <option value="Digambara">Digambara</option>
+                                        <option value="Svetambara">Svetambara</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Section: Education & Profession -->
+                <fieldset class="form-section" id="sec-edu-prof">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="graduation-cap"></i> Education & Profession</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="field-education">Education / Degree</label>
+                            <input type="text" id="field-education" class="form-control bind-val" placeholder="e.g., B.Tech in Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label for="field-college">College / University</label>
+                            <input type="text" id="field-college" class="form-control bind-val" placeholder="e.g., IIT Delhi">
+                        </div>
+                        <div class="form-group">
+                            <label for="field-profession">Profession / Occupation</label>
+                            <input type="text" id="field-profession" class="form-control bind-val" placeholder="e.g., Senior Software Engineer">
+                        </div>
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-company">Company / Organization</label>
+                                <input type="text" id="field-company" class="form-control bind-val" placeholder="e.g., Google">
+                            </div>
+                            <div>
+                                <label for="field-income">Annual Income</label>
+                                <input type="text" id="field-income" class="form-control bind-val" placeholder="e.g., 24 LPA">
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Section: Family Details -->
+                <fieldset class="form-section" id="sec-family">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="users"></i> Family Background</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-fatherName">Father's Name</label>
+                                <input type="text" id="field-fatherName" class="form-control bind-val" placeholder="e.g., Mr. Satish Sharma">
+                            </div>
+                            <div>
+                                <label for="field-fatherOcc">Father's Occupation</label>
+                                <input type="text" id="field-fatherOcc" class="form-control bind-val" placeholder="e.g., Retired Bank Manager">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-motherName">Mother's Name</label>
+                                <input type="text" id="field-motherName" class="form-control bind-val" placeholder="e.g., Mrs. Sunita Sharma">
+                            </div>
+                            <div>
+                                <label for="field-motherOcc">Mother's Occupation</label>
+                                <input type="text" id="field-motherOcc" class="form-control bind-val" placeholder="e.g., Homemaker">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-brothers">Brothers</label>
+                                <input type="text" id="field-brothers" class="form-control bind-val" placeholder="e.g., 1 Elder (Married)">
+                            </div>
+                            <div>
+                                <label for="field-sisters">Sisters</label>
+                                <input type="text" id="field-sisters" class="form-control bind-val" placeholder="e.g., 1 Younger (Unmarried)">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-familyType">Family Type</label>
+                                <select id="field-familyType" class="form-control bind-val">
+                                    <option value="">Select Option</option>
+                                    <option value="Nuclear Family">Nuclear</option>
+                                    <option value="Joint Family">Joint</option>
+                                    <option value="Extended Family">Extended</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="field-familyValues">Family Values</label>
+                                <select id="field-familyValues" class="form-control bind-val">
+                                    <option value="">Select Option</option>
+                                    <option value="Traditional">Traditional</option>
+                                    <option value="Moderate">Moderate</option>
+                                    <option value="Liberal">Liberal</option>
+                                    <option value="Orthodox">Orthodox</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-nativePlace">Native Place</label>
+                                <input type="text" id="field-nativePlace" class="form-control bind-val" placeholder="e.g., Jaipur, Rajasthan">
+                            </div>
+                            <div>
+                                <label for="field-familyStatus">Family Status</label>
+                                <select id="field-familyStatus" class="form-control bind-val">
+                                    <option value="">Select Status</option>
+                                    <option value="Middle Class">Middle Class</option>
+                                    <option value="Upper Middle Class">Upper Middle Class</option>
+                                    <option value="Noble/Rich">Noble / Rich</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Section: Contact Details -->
+                <fieldset class="form-section" id="sec-contact">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="phone"></i> Contact Information</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <div class="form-group row">
+                            <div>
+                                <label for="field-contactPerson">Contact Person</label>
+                                <input type="text" id="field-contactPerson" class="form-control bind-val" placeholder="e.g., Father / Brother">
+                            </div>
+                            <div>
+                                <label for="field-phone">Phone Number</label>
+                                <input type="tel" id="field-phone" class="form-control bind-val" placeholder="e.g., +91 98765 43210">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="field-email">Email Address</label>
+                            <input type="email" id="field-email" class="form-control bind-val" placeholder="e.g., sharma.family@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="field-address">Residential Address</label>
+                            <textarea id="field-address" class="form-control bind-val" rows="2" placeholder="e.g., Sector 15, Dwarka, New Delhi"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Section: Partner Expectations -->
+                <fieldset class="form-section" id="sec-expectations">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="heart-handshake"></i> Partner Expectations</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="field-expectations">Expectations / Preferences</label>
+                            <textarea id="field-expectations" class="form-control bind-val" rows="3" placeholder="e.g., Looking for a well-educated, family-oriented match, preferably working in Delhi NCR."></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Section: Custom Fields Manager -->
+                <fieldset class="form-section" id="sec-custom-fields">
+                    <legend class="section-trigger">
+                        <span><i data-lucide="plus-circle"></i> Custom Fields</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </legend>
+                    <div class="section-content">
+                        <div class="custom-fields-list" id="custom-fields-container">
+                            <!-- Custom fields are appended here dynamically -->
+                        </div>
+                        <div class="add-custom-field-action">
+                            <div class="custom-field-inputs">
+                                <input type="text" id="new-field-label" class="form-control" placeholder="Field Label (e.g., Hobbies)">
+                                <input type="text" id="new-field-value" class="form-control" placeholder="Field Value (e.g., Cricket, Reading)">
+                            </div>
+                            <button type="button" class="btn btn-secondary" id="btn-add-custom-field"><i data-lucide="plus"></i> Add Custom Field</button>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Right Panel: Live Preview -->
+        <section class="preview-panel">
+            <div class="preview-sticky-wrapper">
+                <div class="preview-controls">
+                    <h3>Interactive Preview</h3>
+                    <span class="badge" id="template-badge">Template: Royal Marigold</span>
+                </div>
+                
+                <!-- A4 Paper Container -->
+                <div class="a4-page-container font-playfair theme-marigold" id="biodata-print-container">
+                    <div class="biodata-canvas" id="biodata-canvas">
+                        <!-- Decorative Frame Background overlays inside CSS -->
+                        <div class="canvas-decorations">
+                            <div class="top-garland"></div>
+                            <div class="bottom-garland"></div>
+                            <div class="corner-decorations"></div>
+                        </div>
+
+                        <!-- Biodata Header -->
+                        <header class="biodata-canvas-header">
+                            <h2 class="main-heading">॥ श्री गणेशाय नमः ॥</h2>
+                            <h1 class="biodata-title">BIODATA</h1>
+                        </header>
+
+                        <!-- Main Grid Layout -->
+                        <div class="biodata-grid">
+                            <!-- Top Area: Photo & Quick Personal Details -->
+                            <div class="biodata-top-section">
+                                <div class="candidate-photo-holder hidden" id="canvas-photo-holder">
+                                    <img id="canvas-photo-img" src="" alt="Candidate Photo">
+                                </div>
+                                <div class="biodata-headline-details">
+                                    <!-- Key items in header -->
+                                </div>
+                            </div>
+
+                            <!-- Content Sections (Rendered Dynamically based on inputs) -->
+                            <div class="biodata-content-area" id="canvas-content-area">
+                                
+                                <!-- Personal Section -->
+                                <div class="canvas-section" id="csec-personal">
+                                    <h3 class="canvas-section-title">Personal Details</h3>
+                                    <div class="canvas-section-fields" id="cfields-personal">
+                                        <!-- Dynamically generated rows -->
+                                    </div>
+                                </div>
+
+                                <!-- Horoscope / Religion Section -->
+                                <div class="canvas-section" id="csec-horoscope">
+                                    <h3 class="canvas-section-title" id="csec-horoscope-title">Horoscope & Astrology</h3>
+                                    <div class="canvas-section-fields" id="cfields-horoscope">
+                                        <!-- Dynamically generated rows -->
+                                    </div>
+                                </div>
+
+                                <!-- Education & Career Section -->
+                                <div class="canvas-section" id="csec-edu-prof">
+                                    <h3 class="canvas-section-title">Education & Career</h3>
+                                    <div class="canvas-section-fields" id="cfields-edu-prof">
+                                        <!-- Dynamically generated rows -->
+                                    </div>
+                                </div>
+
+                                <!-- Family Section -->
+                                <div class="canvas-section" id="csec-family">
+                                    <h3 class="canvas-section-title">Family Details</h3>
+                                    <div class="canvas-section-fields" id="cfields-family">
+                                        <!-- Dynamically generated rows -->
+                                    </div>
+                                </div>
+
+                                <!-- Contact Section -->
+                                <div class="canvas-section" id="csec-contact">
+                                    <h3 class="canvas-section-title">Contact Details</h3>
+                                    <div class="canvas-section-fields" id="cfields-contact">
+                                        <!-- Dynamically generated rows -->
+                                    </div>
+                                </div>
+
+                                <!-- Expectations Section -->
+                                <div class="canvas-section" id="csec-expectations">
+                                    <h3 class="canvas-section-title">Partner Expectations</h3>
+                                    <p class="canvas-para-value" id="cval-expectations"></p>
+                                </div>
+
+                                <!-- Custom Fields Section -->
+                                <div class="canvas-section hidden" id="csec-custom">
+                                    <h3 class="canvas-section-title">Additional Information</h3>
+                                    <div class="canvas-section-fields" id="cfields-custom">
+                                        <!-- Dynamically generated rows -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Template Gallery Modal -->
+    <div class="modal-overlay hidden" id="gallery-modal">
+        <div class="modal-container">
+            <header class="modal-header">
+                <h2>Browse Template Gallery</h2>
+                <button class="btn-close-modal" id="btn-close-gallery"><i data-lucide="x"></i></button>
+            </header>
+            <div class="gallery-tabs">
+                <button class="gallery-tab active" data-filter="all">All Templates</button>
+                <button class="gallery-tab" data-filter="text-only">Text Only Templates</button>
+                <button class="gallery-tab" data-filter="with-photo">Photo Supporting Templates</button>
+            </div>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Gallery items will be dynamically rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Printable Area for window.print() -->
+    <div id="print-frame" class="print-only"></div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

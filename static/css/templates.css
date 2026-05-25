@@ -1,0 +1,375 @@
+/* templates.css - A4 Print Layouts and Specific Themes */
+
+/* Canvas Base styling */
+.biodata-canvas {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 3rem 2.5rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background-color: #faf8f5;
+    color: #2d261e;
+    transition: all 0.3s ease;
+}
+
+/* Print Page size mapping (Ensures strict A4 constraints) */
+@media print {
+    .biodata-canvas {
+        width: 210mm;
+        height: 297mm;
+        padding: 20mm 15mm;
+        background-color: white !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Font Choices */
+.font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+.font-cinzel { font-family: 'Cinzel', serif; }
+.font-noto { font-family: 'Noto Serif', serif; }
+.font-inter { font-family: 'Inter', sans-serif; }
+.font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+/* Canvas Header styling */
+.biodata-canvas-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.main-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.biodata-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-top: 0.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* Layout Grid */
+.biodata-grid {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.biodata-top-section {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Candidate Photo Frame */
+.candidate-photo-holder {
+    width: 120px;
+    height: 150px;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    background-color: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px double var(--theme-border-color, #c5a880);
+}
+.candidate-photo-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.candidate-photo-holder.hidden {
+    display: none;
+}
+
+.biodata-headline-details {
+    flex: 1;
+}
+
+/* Canvas Sections */
+.biodata-content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.canvas-section {
+    margin-bottom: 0.25rem;
+}
+.canvas-section.hidden {
+    display: none;
+}
+
+.canvas-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.canvas-section-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+    row-gap: 0.4rem;
+}
+
+/* Row display */
+.canvas-row {
+    display: flex;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    align-items: baseline;
+}
+.canvas-row.full-width {
+    grid-column: 1 / -1;
+}
+
+.canvas-label {
+    font-weight: 700;
+    width: 150px;
+    flex-shrink: 0;
+    color: var(--theme-label-color, #5c5346);
+}
+
+.canvas-separator {
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+
+.canvas-value {
+    word-break: break-word;
+}
+
+.canvas-para-value {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: justify;
+    word-break: break-word;
+}
+
+
+/* ==========================================================================
+   THEME 1: ROYAL MARIGOLD (Hindu / Traditional)
+   ========================================================================== */
+.theme-marigold .biodata-canvas {
+    background-color: #fdfbf7;
+    border: 15px solid #800020; /* Deep Maroon Border */
+    outline: 2px solid #d97706; /* Gold Inner Outline */
+    outline-offset: -10px;
+    --theme-border-color: #d97706;
+    --theme-label-color: #800020;
+}
+
+/* Border Garland Decoration */
+.theme-marigold .top-garland {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 35px;
+    background: radial-gradient(circle, #f59e0b 4px, transparent 5px) repeat-x;
+    background-size: 20px 20px;
+    z-index: 5;
+    opacity: 0.85;
+}
+.theme-marigold .top-garland::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    right: 10px;
+    height: 4px;
+    background: #d97706;
+    border-radius: 5px;
+}
+
+.theme-marigold .canvas-section-title {
+    color: #800020;
+    border-bottom: 2px solid #d97706;
+    padding-bottom: 3px;
+}
+
+
+/* ==========================================================================
+   THEME 2: ROYAL NAVY GOLD (Sleek Modern Luxury)
+   ========================================================================== */
+.theme-navy .biodata-canvas {
+    background-color: #fcfcfd;
+    border: 12px solid #0f172a; /* Navy Border */
+    --theme-border-color: #b5945b;
+    --theme-label-color: #0f172a;
+}
+
+/* Gold Corner Lines */
+.theme-navy .corner-decorations::before,
+.theme-navy .corner-decorations::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #b5945b;
+    z-index: 5;
+}
+.theme-navy .corner-decorations::before {
+    top: 15px;
+    left: 15px;
+    border-right: none;
+    border-bottom: none;
+}
+.theme-navy .corner-decorations::after {
+    bottom: 15px;
+    right: 15px;
+    border-left: none;
+    border-top: none;
+}
+
+.theme-navy .biodata-title {
+    color: #0f172a;
+}
+.theme-navy .biodata-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: #b5945b;
+    margin: 8px auto 0 auto;
+}
+
+.theme-navy .canvas-section-title {
+    color: #b5945b;
+    font-weight: 800;
+    border-left: 4px solid #0f172a;
+    padding-left: 10px;
+    margin-left: -10px;
+}
+
+
+/* ==========================================================================
+   THEME 3: EMERALD CRESCENT (Islamic / Elegance)
+   ========================================================================== */
+.theme-emerald .biodata-canvas {
+    background-color: #f4f8f5;
+    border: 14px solid #064e3b; /* Dark Green Border */
+    outline: 1px dashed #c5a880;
+    outline-offset: -8px;
+    --theme-border-color: #c5a880;
+    --theme-label-color: #064e3b;
+}
+
+.theme-emerald .biodata-title {
+    color: #064e3b;
+}
+.theme-emerald .main-heading {
+    color: #c5a880;
+}
+
+.theme-emerald .canvas-section-title {
+    color: #064e3b;
+    border-bottom: 1px double #c5a880;
+    padding-bottom: 2px;
+}
+.theme-emerald .canvas-section-title::before {
+    content: '❖';
+    font-size: 0.75rem;
+    margin-right: 8px;
+    color: #c5a880;
+}
+
+
+/* ==========================================================================
+   THEME 4: FLORAL WATERCOLOR (Delicate Pastel)
+   ========================================================================== */
+.theme-rose .biodata-canvas {
+    background-color: #fdfafb;
+    border: 10px solid #fbcfe8; /* Rose/Pink Border */
+    --theme-border-color: #ec4899;
+    --theme-label-color: #be185d;
+}
+
+/* Cute Floral Borders using CSS curves */
+.theme-rose .corner-decorations {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 2px solid rgba(236, 72, 153, 0.15);
+    margin: 8px;
+    pointer-events: none;
+}
+.theme-rose .top-garland {
+    position: absolute;
+    top: 15px; left: 20px; right: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ec4899, transparent);
+}
+
+.theme-rose .biodata-title {
+    color: #be185d;
+    font-family: 'Great Vibes', cursive;
+    text-transform: none;
+    font-size: 3.2rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.theme-rose .canvas-section-title {
+    color: #be185d;
+    border-bottom: 1px solid #fbcfe8;
+    padding-bottom: 4px;
+}
+
+
+/* ==========================================================================
+   THEME 5: CRIMSON MANDALA (Classic Indian)
+   ========================================================================== */
+.theme-crimson .biodata-canvas {
+    background-color: #fdfcfb;
+    border: 15px solid #991b1b; /* Rich Crimson Border */
+    outline: 2px solid #b45309;
+    outline-offset: -7px;
+    --theme-border-color: #b45309;
+    --theme-label-color: #991b1b;
+}
+
+/* Garland style border accents */
+.theme-crimson .corner-decorations::before {
+    content: '❁';
+    position: absolute;
+    top: 10px; left: 10px;
+    color: #b45309;
+    font-size: 1.5rem;
+}
+.theme-crimson .corner-decorations::after {
+    content: '❁';
+    position: absolute;
+    top: 10px; right: 10px;
+    color: #b45309;
+    font-size: 1.5rem;
+}
+
+.theme-crimson .biodata-title {
+    color: #991b1b;
+}
+
+.theme-crimson .canvas-section-title {
+    color: #991b1b;
+    border-bottom: 2px dashed #b45309;
+    padding-bottom: 4px;
+}
